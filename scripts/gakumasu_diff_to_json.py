@@ -1,6 +1,7 @@
 import os
 import yaml
 import json
+import re
 from typing import List
 from yaml.reader import Reader
 
@@ -535,7 +536,7 @@ def convert_yaml_types(folder_path="./gakumasu-diff/orig"):
                     with open(file_path, 'r', encoding='utf-8') as f:
                         content = f.read()
                     # content = content.replace('\t', '    ')  # 替换制表符
-                    content = content.replace(": \t", ": \"\t\"")  # 替换制表符
+                    content = re.sub(r': (\t.*)', r': "\1"', content)  # 替换制表符
                     content = content.replace("|\n", "|+\n") # Fix literal strings newline chomping
 
                     # 解析 YAML 内容
