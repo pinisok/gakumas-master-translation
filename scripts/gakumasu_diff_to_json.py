@@ -12,7 +12,7 @@ primary_key_rules = {
     # "AchievementProgress": [[], []],
     # "AppReview": [[], []],
     # "AssetDownload": [[], []],
-    # "Bgm": [[], []],
+    "Bgm": [["page"], ["name"]],
     "Character": [["id"], ["lastName", "firstName"]],
     "CharacterAdv": [["characterId"], ["name", "regexp"]],
     # "CharacterColor": [[], []],
@@ -24,7 +24,7 @@ primary_key_rules = {
     # "CharacterTrueEndAchievement": [[], []],
     # "CharacterTrueEndBonus": [[], []],
     "CoinGashaButton": [["id"], ["name", "description"]],
-    # "ConditionSet": [[], []],
+    "ConditionSet": [["id"], ["description"]],
     # "ConsumptionSet": [[], []],
     "Costume": [["id"], ["name", "description"]],
     # "CostumeColorGroup": [[], []],
@@ -46,7 +46,7 @@ primary_key_rules = {
     # "ExamOutGameMotion": [[], []],
     # "ExamSetting": [[], []],
     # "ExamSimulation": [[], []],
-    "ExchangeItemCategory": [["exchangeId", "number"], ["name"]],
+    "ExchangeItemCategory": [["exchangeId", "number", "categoryType", "resourceType", "itemType"], ["name"]],
     "FeatureLock": [["tutorialType"], ["name", "description", "routeDescription"]],
     # "ForceAppVersion": [[], []],
     # "GashaAnimation": [[], []],
@@ -72,7 +72,7 @@ primary_key_rules = {
     # "IdolCardPotential": [[], []],
     # "IdolCardPotentialProduceSkill": [[], []],
     # "IdolCardSimulation": [[], []],
-    # "IdolCardSkin": [[], []],
+    "IdolCardSkin": [["id"], ["name"]],
     # "IdolCardSkinSelectReward": [[], []],
     # "IdolCardSkinUnit": [[], []],
     # "InvitationMission": [[], []],
@@ -99,7 +99,7 @@ primary_key_rules = {
     "MemoryTag": [["id"], ["defaultName"]],
     "Mission": [["id"], ["name"]],
     # "MissionDailyRelease": [[], []],
-    # "MissionDailyReleaseGroup": [[], []],
+    "MissionDailyReleaseGroup": [["id"], ["name"]],
     "MissionGroup": [["id"], ["name"]],
     "MissionPanelSheet": [["missionPanelSheetGroupId", "number"], ["name"]],
     "MissionPanelSheetGroup": [["id"], ["name"]],
@@ -144,7 +144,7 @@ primary_key_rules = {
                                  ["produceDescriptions.text"]],  # 嵌套
     "ProduceCardTag": [["id"], ["name"]],
     # "ProduceChallengeCharacter": [[], []],
-    "ProduceChallengeSlot": [["id", "number","produceId"], ["unlockDescription"]],
+    "ProduceChallengeSlot": [["id", "produceId", "number"], ["unlockDescription"]],
     # "ProduceCharacter": [[], []],
     "ProduceCharacterAdv": [["assetId"], ["title"]],
     "ProduceDescription": [["id"], ["name", "swapName"]],
@@ -153,7 +153,7 @@ primary_key_rules = {
                                  "produceDescriptions.produceDescriptionType", "produceDescriptions.examDescriptionType", "produceDescriptions.examEffectType",
                                  "produceDescriptions.produceCardCategory", "produceDescriptions.produceCardMovePositionType", "produceDescriptions.produceStepType", "produceDescriptions.targetId"], 
                                 ["name", "produceDescriptions.text"]],
-    "ProduceDescriptionProduceCardGrowEffect": [["type"], ["name"]],
+    "ProduceDescriptionProduceCardGrowEffect": [["type", "produceDescriptionLabelId"], ["name", "produceCardCustomizeDescription"]],
     "ProduceDescriptionProduceCardGrowEffectType": [["type"], ["name", "produceCardCustomizeTemplate"]],
     # "ProduceDescriptionProduceCardMovePosition": [[], []],
     "ProduceDescriptionProduceEffect": [["type"], ["name"]],
@@ -181,9 +181,14 @@ primary_key_rules = {
     # "ProduceExamBattleNpcGroup": [[], []],
     "ProduceExamBattleNpcMob": [["id"], ["name"]],
     # "ProduceExamBattleScoreConfig": [[], []],
-    "ProduceExamEffect": [["id", "produceDescriptions.produceDescriptionType", "produceDescriptions.examDescriptionType", "produceDescriptions.examEffectType",
-                          "produceDescriptions.produceCardCategory", "produceDescriptions.produceCardMovePositionType", "produceDescriptions.produceStepType", "produceDescriptions.targetId"],
-                          ["produceDescriptions.text"]],  # 嵌套List Obj
+    "ProduceExamEffect": [["id", 
+                          "produceDescriptions.produceDescriptionType", "produceDescriptions.examDescriptionType", "produceDescriptions.examEffectType",
+                          "produceDescriptions.produceCardGrowEffectType", "produceDescriptions.produceCardCategory", "produceDescriptions.produceCardMovePositionType",
+                          "produceDescriptions.produceStepType", "produceDescriptions.produceStepBusinessType", "produceDescriptions.targetId",
+                          "customizeProduceDescriptions.produceDescriptionType", "customizeProduceDescriptions.examDescriptionType", "customizeProduceDescriptions.examEffectType",
+                          "customizeProduceDescriptions.produceCardGrowEffectType", "customizeProduceDescriptions.produceCardCategory", "customizeProduceDescriptions.produceCardMovePositionType",
+                          "customizeProduceDescriptions.produceStepType", "customizeProduceDescriptions.produceStepBusinessType", "customizeProduceDescriptions.targetId",],
+                          ["produceDescriptions.text", "customizeProduceDescriptions.text"]],  # 嵌套List Obj
     "ProduceExamGimmickEffectGroup": [["id", "priority", "produceDescriptions.produceDescriptionType", "produceDescriptions.examDescriptionType", "produceDescriptions.examEffectType",
                                       "produceDescriptions.produceCardCategory", "produceDescriptions.produceCardMovePositionType", "produceDescriptions.produceStepType", "produceDescriptions.targetId"],
                                       ["produceDescriptions.text"]],  # 嵌套List Obj
@@ -191,10 +196,15 @@ primary_key_rules = {
                                   "produceDescriptions.produceCardCategory", "produceDescriptions.produceCardMovePositionType", "produceDescriptions.produceStepType", "produceDescriptions.targetId"],
                                  ["produceDescriptions.text"]],  # 嵌套List Obj
     "ProduceExamTrigger": [["id", "produceDescriptions.produceDescriptionType", "produceDescriptions.examDescriptionType", "produceDescriptions.examEffectType",
-                            "produceDescriptions.produceCardCategory", "produceDescriptions.produceCardMovePositionType", "produceDescriptions.produceStepType", "produceDescriptions.targetId",
-                            ],
-                           ["produceDescriptions.text"]],  # 嵌套List Obj
-    # "ProduceGrade": [[], []],
+                            "produceDescriptions.produceCardGrowEffectType", "produceDescriptions.produceCardCategory", "produceDescriptions.produceCardMovePositionType",
+                            "produceDescriptions.produceStepType", "produceDescriptions.produceStepBusinessType", "produceDescriptions.targetId",
+                            "playProduceDescriptions.produceDescriptionType", "playProduceDescriptions.examDescriptionType", "playProduceDescriptions.examEffectType",
+                            "playProduceDescriptions.produceCardGrowEffectType", "playProduceDescriptions.produceCardCategory", "playProduceDescriptions.produceCardMovePositionType",
+                            "playProduceDescriptions.produceStepType", "playProduceDescriptions.produceStepBusinessType", "playProduceDescriptions.targetId",
+                            "playEffectProduceDescriptions.produceDescriptionType", "playEffectProduceDescriptions.examDescriptionType", "playEffectProduceDescriptions.examEffectType",
+                            "playEffectProduceDescriptions.produceCardGrowEffectType", "playEffectProduceDescriptions.produceCardCategory", "playEffectProduceDescriptions.produceCardMovePositionType",
+                            "playEffectProduceDescriptions.produceStepType", "playEffectProduceDescriptions.produceStepBusinessType", "playEffectProduceDescriptions.targetId"],
+                           ["produceDescriptions.text", "playProduceDescriptions.text", "playEffectProduceDescriptions.text"]],  # 嵌套List Obj
     "ProduceGroup": [["id"], ["name", "description"]],
     # "ProduceGuide": [[], []],
     "ProduceGuideProduceCardCategory": [["id"], ["label"]],
@@ -202,6 +212,9 @@ primary_key_rules = {
     "ProduceGuideProduceCardSampleDeckCategory": [["id"], ["label"]], 
     # "ProduceGuideProduceCardSampleDeckCategoryGroup": [[], []],
     # "ProduceGroupLiveCommon": [[], []],
+    "ProduceGuideProduceCardCategory": [["id"], ["label"]],
+    "ProduceGuideProduceCardCategoryGroup": [["id"], ["description"]],
+    "ProduceGuideProduceCardSampleDeckCategory": [["id"], ["label"]],
     "ProduceHighScore": [["id"], ["name"]],
     "ProduceItem": [["id", "produceDescriptions.produceDescriptionType", "produceDescriptions.examDescriptionType", "produceDescriptions.examEffectType",
                      "produceDescriptions.produceCardCategory", "produceDescriptions.produceCardMovePositionType", "produceDescriptions.produceStepType", "produceDescriptions.targetId"],
@@ -218,6 +231,7 @@ primary_key_rules = {
     # "ProducerLevel": [[], []],
     # "ProduceScheduleBackground": [[], []],
     # "ProduceScheduleMotion": [[], []],
+    "ProduceSeason": [["id"], ["name"]],
     # "ProduceSetting": [[], []],
     "ProduceSkill": [["id", "level", "produceDescriptions.produceDescriptionType", "produceDescriptions.examDescriptionType", "produceDescriptions.examEffectType",
                       "produceDescriptions.produceCardCategory", "produceDescriptions.produceCardMovePositionType", "produceDescriptions.produceStepType", "produceDescriptions.targetId"],
@@ -248,6 +262,7 @@ primary_key_rules = {
     # "ProduceStoryGroup": [[], []],
     # "ProduceTrigger": [[], []],
     # "ProduceWeekMotion": [[], []],
+    "ProducerRanking": [["id"], ["name"]],
     # "PvpRateCommonProduceCard": [[], []],
     "PvpRateConfig": [["id"], ["description"]],
     # "PvpRateMotion": [[], []],
@@ -258,7 +273,7 @@ primary_key_rules = {
     "Setting": [["id"], ["initialUserName", "banWarningMessage"]],
     "Shop": [["id"], ["name"]],
     "ShopItem": [["id"], ["name"]],
-    # "ShopProduct": [[], []],
+    "ShopProduct": [["id"], ["recoverName"]],
     "Story": [["id"], ["title"]],
     "StoryEvent": [["id"], ["title"]],
     "StoryGroup": [["id"], ["title"]],
@@ -269,7 +284,7 @@ primary_key_rules = {
     "SupportCardFlavor": [["supportCardId", "number"], ["text"]],
     # "SupportCardLevel": [[], []],
     # "SupportCardLevelLimit": [[], []],
-    "SupportCardProduceSkillFilter": [["id"], ["title"]],
+    "SupportCardProduceSkillFilter": [["id", "order"], ["title"]],
     # "SupportCardProduceSkillLevelAssist": [[], []],
     # "SupportCardProduceSkillLevelDance": [[], []],
     # "SupportCardProduceSkillLevelVisual": [[], []],
@@ -285,7 +300,7 @@ primary_key_rules = {
     # "TowerLayerExam": [[], []],
     # "TowerLayerRank": [[], []],
     # "TowerTotalClearRankReward": [[], []],
-    "Tutorial": [["tutorialType", "step", "subStep"], ["texts"]],
+    "Tutorial": [["tutorialType", "idolCardId", "step", "subStep"], ["texts"]],
     # "TutorialCharacterVoice": [[], []],
     # "TutorialProduce": [[], []],
     "TutorialProduceStep": [["tutorialType", "stepNumber", "tutorialStep", "stepType"], ["name"]],
@@ -349,6 +364,28 @@ def save_json(data: list, name: str):
             primary_keys,
             other_keys
         )
+        
+        # 特殊处理：针对 ConditionSet、IdolCardSkin、ProduceStory、Tutorial 的空字符串数组问题
+        if name == "ProduceStory" and "produceEventHintProduceConditionDescriptions" in filtered_record:
+            desc_array = filtered_record["produceEventHintProduceConditionDescriptions"]
+            if isinstance(desc_array, list) and len(desc_array) == 1 and desc_array[0] == "":
+                filtered_record["produceEventHintProduceConditionDescriptions"] = []
+
+        if name == "Tutorial" and "texts" in filtered_record:
+            desc_array = filtered_record["texts"]
+            if isinstance(desc_array, list) and len(desc_array) == 1 and desc_array[0] == "":
+                filtered_record["texts"] = []
+
+        if name == "ConditionSet" and "description" in filtered_record:
+            desc_array = filtered_record["description"]
+            if isinstance(desc_array, list) and len(desc_array) == 1 and desc_array[0] == "":
+                filtered_record["description"] = []
+
+        if name == "IdolCardSkin" and "name" in filtered_record:
+            desc_array = filtered_record["name"]
+            if isinstance(desc_array, list) and len(desc_array) == 1 and desc_array[0] == "":
+                filtered_record["name"] = []
+        
         processed_data.append(filtered_record)
 
     # Make first data has all key
@@ -548,8 +585,12 @@ def convert_yaml_types(folder_path="./gakumasu-diff/orig"):
                     # 预处理文件：替换制表符为 4 个空格
                     with open(file_path, 'r', encoding='utf-8') as f:
                         content = f.read()
-                    # content = content.replace('\t', '    ')  # 替换制表符
-                    content = content.replace(": \t", ": \"\t\"")  # 替换制表符
+                        
+                    content = content.replace("text:\t（", 'text: "（"')
+                    content = content.replace("text: \t（", 'text: "（"')
+                    # 修复：text: <TAB> → text: ""
+                    content = content.replace("text:\t\n", 'text: ""\n')
+                    content = content.replace("text: \t\n", 'text: ""\n')
 
                     # 解析 YAML 内容
                     # data = yaml.safe_load(content)

@@ -12,6 +12,7 @@ def path_normalize_for_pk(path_str: str) -> str:
     """
     return re.sub(r"\[\d+\]", "", path_str)
 
+'''
 def check_need_export(v: str) -> bool:
     if not v:
         return False
@@ -25,6 +26,11 @@ def check_need_export(v: str) -> bool:
             return True
 
     return False
+'''
+def check_need_export(v: str) -> bool:
+    if not v:
+        return False
+    return True
 
 
 def collect_translatable_text(data_obj, primary_keys):
@@ -102,19 +108,19 @@ def collect_translatable_text(data_obj, primary_keys):
 
 def ex_main(input_json, output_json):
     if not os.path.isfile(input_json):
-        print(f"파일이 존재하지 않음: {input_json}")
+        print(f"找不到输入文件: {input_json}")
         sys.exit(1)
 
     with open(input_json, "r", encoding="utf-8") as f:
         root = json.load(f)
 
     if "rules" not in root or "primaryKeys" not in root["rules"]:
-        print("rules.primaryKeys 가 존재하지 않음")
+        print("缺少 rules.primaryKeys，可能不是预期结构")
         sys.exit(1)
 
     primary_keys = root["rules"]["primaryKeys"]
     if "data" not in root or not isinstance(root["data"], list):
-        print("데이터가 부족함")
+        print("缺少 data 数组，可能不是预期结构")
         sys.exit(1)
 
     export_dict = {}
@@ -125,7 +131,7 @@ def ex_main(input_json, output_json):
     with open(output_json, "w", encoding="utf-8") as out:
         json.dump(export_dict, out, ensure_ascii=False, indent=2)
 
-    print(f"내보내기 완료 : {output_json} (총 {len(export_dict)} 개)")
+    print(f"导出完成: {output_json} (共 {len(export_dict)} 条)")
 
 def main():
     orig_dir = input("原json文件夹: ") or "gakumasu-diff/json"
