@@ -312,7 +312,17 @@ primary_key_rules = {
     # "WorkLevelReward": [[], []],
     # "WorkMotion": [[], []],
     # "WorkSkip": [[], []],
-    # "WorkTime": [[], []]
+    # "WorkTime": [[], []],
+    "ProduceCustomizeItem": [["id", "produceDescriptions.produceDescriptionType", "produceDescriptions.examDescriptionType", "produceDescriptions.examEffectType",
+                          "produceDescriptions.produceCardGrowEffectType", "produceDescriptions.produceCardCategory", "produceDescriptions.produceCardMovePositionType",
+                          "produceDescriptions.produceStepType", "produceDescriptions.produceStepBusinessType", "produceDescriptions.targetId"],
+                    ["name", "produceDescriptions.text"]],
+    "ProduceDescriptionProduceType": [["produceType", "produceSplitType"], ["name"]],
+    "ProduceGrowthPanel": [["id", "level", "produceDescriptions.produceDescriptionType", "produceDescriptions.examDescriptionType", "produceDescriptions.examEffectType",
+                          "produceDescriptions.produceCardGrowEffectType", "produceDescriptions.produceCardCategory", "produceDescriptions.produceCardMovePositionType",
+                          "produceDescriptions.produceStepType", "produceDescriptions.produceStepBusinessType", "produceDescriptions.targetId"],
+                    ["produceDescriptions.text"]],
+    "ProduceSplitAdv": [["produceType", "type", "produceSplitTypes"], ["title"]]
 }
 
 TestMode = False
